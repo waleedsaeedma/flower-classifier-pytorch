@@ -46,7 +46,9 @@ That's about 20× better than guessing. The gap between train and validation los
 
 ## Run it
 
-Requires Python 3 with `torch`, `torchvision`, `scipy`, `pillow` and `matplotlib`.
+**In the browser:** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/waleedsaeedma/flower-classifier-pytorch) sets up Python, the libraries and Docker automatically. Then download the data (below).
+
+**On your computer:** requires Python 3 with `torch`, `torchvision`, `scipy`, `pillow` and `matplotlib`.
 
 ```
 pip install torch torchvision scipy pillow matplotlib
