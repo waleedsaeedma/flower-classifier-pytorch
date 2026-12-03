@@ -1,0 +1,16 @@
+{
+  "test_photos": 820,
+  "classes_in_test_set": 102,
+  "accuracy": 0.16585366427898407,
+  "top5_accuracy": 0.4841463267803192,
+  "loss": 4.523659706115723,
+  "macro_precision": 0.1444774866104126,
+  "macro_recall": 0.15503937005996704,
+  "macro_f1": 0.12460239976644516,
+  "weighted_precision": 0.16852639615535736,
+  "weighted_recall": 0.16585364937782288,
+  "weighted_f1": 0.14311562478542328,
+  "classes_never_predicted": 10,
+  "classes_with_zero_recall": 50,
+  "random_guessing_accuracy": 0.00980392156862745
+}

@@ -26,9 +26,10 @@ Each step below handles one of these problems, or one part of training, in its o
 | `step09_loss.py` | `CrossEntropyLoss`, with examples of how it scores right, unsure and wrong guesses. |
 | `step10_gradients.py` | What `loss.backward()` computes, and that it doesn't change the weights. |
 | `step11_optimizer.py` | Adam, `zero_grad()` and `step()`. |
-| `step12_training.py` | The training loop. Trains for 5 epochs and saves `flower_model.pth`. |
+| `step12_training.py` | The training loop. Trains for 5 epochs, checks the validation set after each one, and saves `flower_model.pth` and `results/history.json`. |
 | `step13_evaluate.py` | Accuracy on the validation set. |
 | `step14_debug.py` | Pushes one batch through the whole pipeline and checks every shape before you train for real. |
+| `step15_results.py` | Final report on the test set: precision, recall, F1 (macro and weighted), top-5 accuracy, confusion matrix, per-flower scores and example predictions, written to [`results/`](results/RESULTS.md). |
 
 Each file can be run on its own (`python step05_split.py`), and later steps import from earlier ones.
 
@@ -36,13 +37,24 @@ Each file can be run on its own (`python step05_split.py`), and later steps impo
 
 The model trains on 64×64 images on a CPU, 5 epochs, about 2.5 minutes per epoch.
 
+Scores on the **test set** (820 photos the model never saw):
+
 | | |
 |---|---|
 | Random guessing (1 of 102) | 1.0% |
-| **Validation accuracy** | **20.7%** |
-| Train loss / validation loss | 3.16 / 4.12 |
+| **Accuracy** | **16.6%** |
+| Top-5 accuracy | 48.4% |
+| Precision / recall / F1 (macro) | 14.4% / 15.5% / 12.5% |
+| Precision / recall / F1 (weighted) | 16.9% / 16.6% / 14.3% |
+| Validation accuracy after 5 epochs | 18.6% |
 
-That's about 20× better than guessing. The gap between train and validation loss shows the simple model is starting to overfit. A convolutional network (CNN) would do much better. This project focuses on the data pipeline, not the model.
+That's about 16× better than guessing, and the right flower is in the top 5 guesses almost half the time. But 50 of the 102 flowers are never recognised at all, and validation loss stops improving after epoch 2 while train loss keeps falling: the simple model is overfitting. A convolutional network (CNN) would do much better. This project focuses on the data pipeline, not the model.
+
+The full report, with the confusion matrix, per-flower scores, training curves and example predictions, is in **[results/RESULTS.md](results/RESULTS.md)**.
+
+![Example predictions](results/sample_predictions.jpg)
+
+Training isn't seeded, so a new run gives slightly different numbers.
 
 ## Run it
 
@@ -70,4 +82,5 @@ python step01_raw_data.py --show
 python step14_debug.py
 python step12_training.py
 python step13_evaluate.py
+python step15_results.py
 ```
